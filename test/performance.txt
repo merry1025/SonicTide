@@ -1,0 +1,34 @@
+window.failure||[rate,stage.width,stage.height,gl.getError(),ambience,speed,quality,alloy]
+setSource("demo");changeMetal(0);changeQuality(2);$('full').click()
+wait 4600
+[full,document.body.className,stage.width,stage.height]
+window.tally=0;window.measure=false;window.orig=draw;draw=(dt)=>{window.orig(dt);if(window.measure&&dt)tally++}
+selectScene(0)
+wait 1250
+window.start=performance.now();tally=0;measure=true
+wait 3000
+measure=false;[mode,quality,Math.round(10000*tally/(performance.now()-start))/10,gl.getError(),window.failure,particles.length,ripples.length]
+selectScene(1)
+wait 1250
+window.start=performance.now();tally=0;measure=true
+wait 3000
+measure=false;[mode,quality,Math.round(10000*tally/(performance.now()-start))/10,gl.getError(),window.failure,particles.length,ripples.length]
+selectScene(2)
+wait 1250
+window.start=performance.now();tally=0;measure=true
+wait 3000
+measure=false;[mode,quality,Math.round(10000*tally/(performance.now()-start))/10,gl.getError(),window.failure,particles.length,ripples.length]
+selectScene(3)
+wait 1250
+window.start=performance.now();tally=0;measure=true
+wait 3000
+measure=false;[mode,quality,Math.round(10000*tally/(performance.now()-start))/10,gl.getError(),window.failure,particles.length,ripples.length]
+changeQuality(3);selectScene(2)
+wait 2900
+[stage.width,stage.height,fps,gl.getError(),window.failure]
+bridge.postMessage('escape')
+wait 450
+[full,innerWidth,innerHeight]
+selectScene(0);changeQuality(2);setSource('system')
+wait 600
+[window.failure,source,rate,gl.getError()]

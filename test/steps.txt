@@ -1,0 +1,24 @@
+window.failure||[frequency,stage.width,stage.height,gl.getError()]
+changeFrequency(1)
+setStrength(68);selectScene(0);fx=true;ambience=65;speed=100;window.taps=[];window.shows=[];window.baseShow=stepShow;window.phases=[];stepShow=(dt,amount,a)=>{const prev=sequence;baseShow(dt,amount,a);if(kickAge===0)taps.push(+audio.currentTime.toFixed(2));if(sequence>prev)shows.push([+audio.currentTime.toFixed(2),flare.climax,flare.entrance,+flare.score.toFixed(3),+shells.at(-1).r.toFixed(3)]);phases.push([audio.currentTime,shells.length])}
+(()=>{const n=48000*12,b=new ArrayBuffer(44+2*n),d=new DataView(b);for(const [i,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let j=0;j<s.length;j++)d.setUint8(i+j,s.charCodeAt(j));for(const [i,x] of [[4,36+n*2],[16,16],[20,1],[22,1],[24,48000],[28,96000],[32,2],[34,16],[40,2*n]])[20,22,32,34].includes(i)?d.setUint16(i,x,true):d.setUint32(i,x,true);for(let j=0;j<n;j++){const s=j/48000,phase=2*Math.PI*s,b=s%0.5,vol=s<2||s>=8?0:(s<5?.055:1);const sample=vol*(1700*Math.sin(phase*330)+1200*Math.sin(phase*495)+Math.exp(-b*16)*(16300*Math.sin(phase*70)+3300*Math.sin(phase*3100)));d.setInt16(44+2*j,sample,true);}loadTrack(new File([b],'rhythm.wav',{type:'audio/wav'}));analyser.disconnect();const silence=ctx.createGain();silence.gain.value=0;analyser.connect(silence).connect(ctx.destination)})()
+wait 5470
+shot chorus
+wait 3150
+[taps,shows,gl.getError(),window.failure]
+stepShow=baseShow;setSource("demo");changeQuality(2);$('full').click()
+wait 4700
+[full,stage.width,stage.height,quality,fps,shells.length,sequence,window.failure,gl.getError()]
+bridge.postMessage('escape')
+wait 600
+window.failure||[rate,frequency,$("frequency").selectedIndex,gl.getError()]
+setSource('demo');setPaused(true);source='test';selectScene(0);setStrength(68);fx=true;speed=100;ambience=65
+window.runBars=(f,tempo,shape)=>{changeFrequency(f);setSource("demo");setPaused(true);source="test";const shots=[],beats=[];const q=60/tempo,begin=elapsed;for(let i=0;i<Math.ceil(60*q*12);i++){const v=i/(60*q),j=Math.floor(v),p=v-j;raw.fill(0);let a=shape==="rise"?(.42+j*.046):shape==="jump"?(j<6?.43:.82):.73;raw[16]=a*Math.exp(-5*p);raw[44]=.54*a;raw[72]=a*.7*Math.exp(-6*p);update(1/60);let seq=sequence;stepShow(1/60,.96,1.7);if(kickAge===0)beats.push(j+1);if(seq!==sequence)shots.push([j+1,+shells.at(-1).r.toFixed(2),flare.entrance,flare.climax]);}return [f,tempo,shape,beats.length,shots]}
+[0,1,2].map(f=>runBars(f,120,'regular'))
+[84,120,160].map(tempo=>runBars(1,tempo,'regular'))
+runBars(1,120,'rise')
+runBars(1,120,'jump')
+setSource('demo');setPaused(true);source="test";window.startCount=sequence;raw.fill(0);raw[45]=.93;for(let i=0;i<600;i++){update(1/60);stepShow(1/60,.96,1.7)};[sequence-startCount,gl.getError(),window.failure]
+changeFrequency(1);setSource("system");selectScene(0)
+wait 500
+[frequency,source,rate,window.failure,gl.getError()]

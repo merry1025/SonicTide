@@ -1,0 +1,34 @@
+window.failure||[rate,source,stage.width,stage.height,gl.getError()]
+setSource("demo");selectScene(1);changeMetal(1);changeQuality(1)
+size 720 510
+wait 800
+wait 100
+[document.body.scrollWidth,innerWidth,$('desk').getBoundingClientRect().width,$('desk').scrollWidth,gl.getError()]
+for(const id of ['speed','ambience','rail'])$(id).dispatchEvent(new KeyboardEvent('keydown',{key:'End'})); [strength,ambience,speed]
+$('fx').click();setPaused(true);window.fixed=t;[fx,particles.length]
+wait 300
+[t===fixed,paused,gl.getError()]
+$('fx').click();setPaused(false);changeMetal(3);selectScene(0)
+size 1792 504
+wait 800
+wait 100
+selectScene(3)
+wait 1300
+wait 100
+[mode,speed,particles.length,ripples.length,gl.getError()]
+selectScene(2)
+wait 800
+wait 100
+[quality,fps,window.failure,gl.getError()]
+size 1360 840
+wait 550
+$('speed').ondblclick();$('ambience').ondblclick();setStrength(68);changeQuality(2);selectScene(0)
+(()=>{const n=48000*12,b=new ArrayBuffer(44+2*n),d=new DataView(b);for(const [i,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let j=0;j<s.length;j++)d.setUint8(i+j,s.charCodeAt(j));for(const [i,x] of [[4,36+n*2],[16,16],[20,1],[22,1],[24,48000],[28,96000],[32,2],[34,16],[40,2*n]])[20,22,32,34].includes(i)?d.setUint16(i,x,true):d.setUint32(i,x,true);for(let j=0;j<n;j++)d.setInt16(44+2*j,10000*Math.sin(2*Math.PI*440*j/48000),true);loadTrack(new File([b],'test_440Hz.wav',{type:'audio/wav'}));analyser.disconnect();const silence=ctx.createGain();silence.gain.value=0;analyser.connect(silence).connect(ctx.destination)})()
+wait 1050
+[source,ctx.state,audio.error?.message,audio.currentTime,audio.duration,Math.max(...raw),raw.indexOf(Math.max(...raw)),window.failure,gl.getError()]
+wait 100
+$('pause').click();$('seek').value=6;$('seek').dispatchEvent(new Event('input'));[paused,audio.paused,audio.currentTime]
+setSource('system');setStrength(68);selectScene(0)
+wait 600
+[source,rate,fail,window.failure,gl.getError()]
+[alloy,speed,ambience,quality,fx,gl.getError(),window.failure]

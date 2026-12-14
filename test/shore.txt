@@ -1,0 +1,15 @@
+window.failure||[rate,stage.width,stage.height,gl.getError()]
+setSource('demo');setPaused(true);source='test';selectScene(0);setStrength(68);fx=true;ambience=65;speed=100;window.readZone=(k,seconds)=>{raw.fill(0);if(k>=0)raw[k]=.87;const n=sequence;for(let i=0;i<seconds*60;i++){update(1/60);stepShow(wallStep,.96,stage.width/stage.height)}draw(0);let w=stage.width,h=stage.height,y=Math.floor(h*.4),rows=Math.floor(h*.07);let data=new Uint8Array(w*rows*4);gl.readPixels(0,y,w,rows,gl.RGBA,gl.UNSIGNED_BYTE,data);let tall=0,x=0,weight=0;for(let i=0;i<w;i++){let height=0;for(let j=0;j<rows;j++){let z=(w*j+i)*4;if(data[z]>data[z+2]+24&&data[z]>73)height=j}if(height>4){x+=i*height*height;weight+=height*height;tall=Math.max(height,tall)}}return [k,sequence-n,+(x/(weight*w)).toFixed(3),tall,gl.getError()]}
+readZone(16,6)
+readZone(45,5)
+readZone(75,5)
+readZone(-1,2)
+setSource('demo');selectScene(2);window.redTest=()=>{draw(0);const w=stage.width,h=stage.height,data=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,data);let counts=[0,0,0];for(let i=0;i<data.length;i+=4){if(data[i]>65&&data[i]>data[i+1]+18&&data[i]>data[i+2]+12){let x=i/4%w/w;counts[x<.215?0:x>.785?2:1]++}}return [w,h,counts,gl.getError(),window.failure]}
+wait 1800
+redTest()
+size 1792 504
+wait 1200
+viewX=1;redTest()
+wait 340
+viewX=-1;redTest()
+selectScene(0);setSource("system")

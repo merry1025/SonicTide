@@ -1,0 +1,11 @@
+window.failure||[rate,frequency,$("frequency").selectedIndex,gl.getError()]
+setSource('demo');setPaused(true);source='test';selectScene(0);setStrength(68);fx=true;speed=100;ambience=65
+window.runBars=(f,tempo,shape)=>{changeFrequency(f);setSource("demo");setPaused(true);source="test";const shots=[],beats=[];const q=60/tempo,begin=elapsed;for(let i=0;i<Math.ceil(60*q*12);i++){const v=i/(60*q),j=Math.floor(v),p=v-j;raw.fill(0);let a=shape==="rise"?(.42+j*.046):shape==="jump"?(j<6?.43:.82):.73;raw[16]=a*Math.exp(-5*p);raw[44]=.54*a;raw[72]=a*.7*Math.exp(-6*p);update(1/60);let seq=sequence;stepShow(1/60,.96,1.7);if(kickAge===0)beats.push(j+1);if(seq!==sequence)shots.push([j+1,+shells.at(-1).r.toFixed(2),flare.entrance,flare.climax]);}return [f,tempo,shape,beats.length,shots]}
+[0,1,2].map(f=>runBars(f,120,'regular'))
+[84,120,160].map(tempo=>runBars(1,tempo,'regular'))
+runBars(1,120,'rise')
+runBars(1,120,'jump')
+setSource('demo');setPaused(true);source="test";window.startCount=sequence;raw.fill(0);raw[45]=.93;for(let i=0;i<600;i++){update(1/60);stepShow(1/60,.96,1.7)};[sequence-startCount,gl.getError(),window.failure]
+changeFrequency(1);setSource("system");selectScene(0)
+wait 500
+[frequency,source,rate,window.failure,gl.getError()]

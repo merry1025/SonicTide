@@ -1,0 +1,16 @@
+window.failure||[rate,gl.getError()]
+setStrength(68);fx=true;ambience=65;speed=100;selectScene(0);window.taps=[];window.frames3=[];window.renderScene=draw;window.thumb=document.createElement("canvas");thumb.width=160;thumb.height=100;window.probe=thumb.getContext('2d',{willReadFrequently:true})
+draw=dt=>{renderScene(dt);if(!dt||source!=='file')return;const s=audio.currentTime;if(kickAge===0)taps.push(+s.toFixed(2));if(frames3.length&&s-frames3[frames3.length-1][0]<.08)return;probe.drawImage(stage,0,0,160,100);let data=probe.getImageData(0,0,160,100).data,foam=0,red=0;for(let i=0;i<data.length;i+=4){if(i<22400&&data[i]>data[i+2]*1.34&&data[i]>65)red++;if(i>32000&&data[i+1]>104&&data[i+1]-data[i]>31)foam++}frames3.push([s,foam,red,particles.length,ripples.length])}
+window.stats3=()=>[mode,audio.ended,audio.currentTime,taps,[[.3,1.8],[2.2,4.9],[5.2,7.9],[10,11.8]].map(([a,b])=>{let f=frames3.filter(x=>x[0]>=a&&x[0]<=b);return [a,f.length,...[1,2,3,4].map(i=>Math.max(...f.map(t=>t[i])))]}),window.failure,gl.getError()]
+(()=>{const n=48000*12,b=new ArrayBuffer(44+2*n),d=new DataView(b);for(const [i,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let j=0;j<s.length;j++)d.setUint8(i+j,s.charCodeAt(j));for(const [i,x] of [[4,36+n*2],[16,16],[20,1],[22,1],[24,48000],[28,96000],[32,2],[34,16],[40,2*n]])[20,22,32,34].includes(i)?d.setUint16(i,x,true):d.setUint32(i,x,true);for(let j=0;j<n;j++){const s=j/48000,phase=2*Math.PI*s,b=s%0.5,vol=s<2||s>=8?0:(s<5?.055:1);const sample=vol*(1700*Math.sin(phase*330)+1200*Math.sin(phase*495)+Math.exp(-b*16)*(16300*Math.sin(phase*70)+3300*Math.sin(phase*3100)));d.setInt16(44+2*j,sample,true);}loadTrack(new File([b],'rhythm.wav',{type:'audio/wav'}));analyser.disconnect();const silence=ctx.createGain();silence.gain.value=0;analyser.connect(silence).connect(ctx.destination)})()
+wait 12700
+stats3()
+selectScene(2);taps=[];frames3=[];setPaused(false)
+wait 12700
+stats3()
+selectScene(3);taps=[];frames3=[];setPaused(false)
+wait 12700
+stats3()
+draw=renderScene;setSource('system')
+wait 500
+[rate,fail,window.failure,gl.getError()]
