@@ -1,0 +1,11 @@
+*.exe
+*.dll
+*.pdb
+/qa/
+/dist/
+/test/profile/
+/test/*.png
+/test/qa.log
+.vs/
+*.user
+
